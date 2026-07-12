@@ -23,9 +23,8 @@ class TaskStore:
         self._next_id: int = 1
 
     def add(self, title: str, priority: int = 0) -> Task:
-        # BUG (issue #1): does not reject an empty/whitespace-only title.
-        # A blank task should never be creatable — add validation that
-        # raises ValueError("title is required") for "" or "   ".
+        if not title.strip():
+            raise ValueError("title is required")
         task = Task(id=self._next_id, title=title, priority=priority)
         self._tasks[task.id] = task
         self._next_id += 1
