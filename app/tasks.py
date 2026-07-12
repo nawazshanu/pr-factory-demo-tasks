@@ -44,4 +44,4 @@ class TaskStore:
     def pending_count(self) -> int:
         # BUG (issue #3): counts ALL tasks, not just the ones that are
         # not yet done. Should only count tasks where done is False.
-        return len(self._tasks)
+        return sum(not task.done for task in self._tasks.values())
