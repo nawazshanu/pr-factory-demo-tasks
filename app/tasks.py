@@ -37,9 +37,8 @@ class TaskStore:
         return task
 
     def list_sorted_by_priority(self) -> list[Task]:
-        # BUG (issue #2): sorts ascending, so priority 0 (lowest) shows
-        # first. Callers expect HIGHEST priority first.
-        return sorted(self._tasks.values(), key=lambda t: t.priority)
+        # Highest priority tasks should appear first.
+        return sorted(self._tasks.values(), key=lambda t: t.priority, reverse=True)
 
     def pending_count(self) -> int:
         # BUG (issue #3): counts ALL tasks, not just the ones that are
